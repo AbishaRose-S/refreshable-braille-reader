@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Braille Accessibility System</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- ── Header ──────────────────────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="logo">⠃⠗⠁⠊⠇⠇⠑</span>
+      <h1>Braille Accessibility System</h1>
+      <span class="badge" id="statusBadge">⏳ Checking…</span>
+    </div>
+  </header>
+
+  <!-- ── Main layout ─────────────────────────────────────────────────────── -->
+  <main class="container">
+
+    <!-- ── Tab bar ─────────────────────────────────────────────────────────── -->
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="upload" role="tab">📷 Screenshot Upload</button>
+      <button class="tab"        data-tab="text"   role="tab">⌨️ Type Text</button>
+      <button class="tab"        data-tab="preview" role="tab">👁 Live Preview</button>
+    </nav>
+
+    <!-- ═══ TAB 1 : Image Upload ══════════════════════════════════════════════ -->
+    <section class="tab-panel active" id="tab-upload">
+
+      <form id="uploadForm" enctype="multipart/form-data">
+        <div class="drop-zone" id="dropZone">
+          <div class="drop-zone__icon">📂</div>
+          <p class="drop-zone__label">Drag &amp; drop a screenshot here</p>
+          <p class="drop-zone__hint">or click to browse — PNG, JPG, BMP, TIFF, WebP</p>
+          <input type="file" name="image" id="fileInput"
+                 accept="image/png,image/jpeg,image/bmp,image/tiff,image/webp"
+                 hidden />
+        </div>
+
+        <!-- Image preview thumbnail -->
+        <div id="imagePreviewWrap" class="image-preview-wrap hidden">
+          <img id="imagePreview" src="" alt="Preview" />
+          <button type="button" id="clearImage" class="btn btn--ghost btn--sm">✕ Remove</button>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--full" id="uploadBtn" disabled>
+          🔍 Extract Text &amp; Send to ESP32
+        </button>
+      </form>
+
+    </section>
+
+    <!-- ═══ TAB 2 : Type Text ═════════════════════════════════════════════════ -->
+    <section class="tab-panel hidden" id="tab-text">
+
+      <form id="textForm">
+        <label class="field-label" for="textInput">Enter text to convert:</label>
+        <textarea
+          id="textInput"
+          name="text"
+          class="textarea"
+          rows="5"
+          maxlength="2000"
+          placeholder="Type or paste text here…"
+        ></textarea>
+        <p class="char-count"><span id="charCount">0</span> / 2000 characters</p>
+
+        <button type="submit" class="btn btn--primary btn--full" id="textBtn">
+          ⠿ Convert &amp; Send to ESP32
+        </button>
+      </form>
+
+    </section>
+
+    <!-- ═══ TAB 3 : Live Preview ══════════════════════════════════════════════ -->
+    <section class="tab-panel hidden" id="tab-preview">
+
+      <label class="field-label" for="previewInput">Type to see live Braille:</label>
+      <textarea
+        id="previewInput"
+        class="textarea"
+        rows="4"
+        placeholder="Start typing…"
+      ></textarea>
+
+      <div class="braille-preview-box" id="liveBrailleBox">
+        <p class="placeholder-text">Braille output will appear here…</p>
+      </div>
+
+    </section>
+
+    <!-- ═══ Shared Result Panel ════════════════════════════════════════════════ -->
+    <section id="resultPanel" class="result-panel hidden">
+
+      <div class="result-section" id="extractedTextSection">
+        <h2 class="result-heading">📝 Extracted Text</h2>
+        <pre id="extractedText" class="result-pre"></pre>
+      </div>
+
+      <div class="result-section">
+        <h2 class="result-heading">⠿ Braille Output</h2>
+        <pre id="brailleRaw" class="result-pre braille-font"></pre>
+      </div>
+
+      <div class="result-section" id="brailleLinesSection">
+        <h2 class="result-heading">📟 Display Lines (per row)</h2>
+        <ol id="brailleLines" class="braille-lines-list braille-font"></ol>
+      </div>
+
+      <div class="result-section">
+        <h2 class="result-heading">📡 ESP32 Response</h2>
+        <pre id="esp32Response" class="result-pre"></pre>
+      </div>
+
+    </section>
+
+    <!-- ═══ Spinner ════════════════════════════════════════════════════════════ -->
+    <div id="spinner" class="spinner-overlay hidden">
+      <div class="spinner"></div>
+      <p class="spinner-label" id="spinnerLabel">Processing…</p>
+    </div>
+
+    <!-- ═══ Toast ══════════════════════════════════════════════════════════════ -->
+    <div id="toast" class="toast hidden" role="alert" aria-live="polite"></div>
+
+  </main>
+
+  <!-- ── Footer ──────────────────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <p>Screenshot → OCR → Braille → ESP32 &nbsp;|&nbsp; Braille Accessibility Project 2026</p>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

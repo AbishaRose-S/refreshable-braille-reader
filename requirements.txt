@@ -1,0 +1,20 @@
+# ── Core pipeline ─────────────────────────────────────────────────────────────
+flask>=3.0
+pytesseract>=0.3.13
+Pillow>=10.3
+opencv-python>=4.9
+numpy>=1.26
+requests>=2.31
+pyserial>=3.5
+
+# ── AI OCR engines (install at least one for best accuracy) ───────────────────
+# EasyOCR  — 97-99% accuracy, GPU optional
+easyocr>=1.7
+
+# PaddleOCR — fast CPU inference, good on mixed-language content
+# paddlepaddle>=2.6
+# paddleocr>=2.7
+
+# ── Grade-2 Braille contractions (optional) ───────────────────────────────────
+# pylouis>=3.27
+
